@@ -36,13 +36,13 @@ public class MemberController {
 //        return memberRepository.findById(id).orElse(null);
         return memberService.findById(id);
     }
-//
-//    @PutMapping("{id}")
-//    public Member put(@PathVariable("id") Long id, @RequestBody Member member) {
-//        member.setId(id);
+
+    @PutMapping("{id}")
+    public MemberResponse put(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
 //        return memberRepository.save(member);
-//    }
-//
+        return memberService.update(id, memberRequest);
+    }
+
 //    @PatchMapping("{id}")
 //    public Member patch(@PathVariable("id") Long id, @RequestBody Member patch) {
 //        Member member = memberRepository.findById(id).orElse(null);
