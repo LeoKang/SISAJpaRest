@@ -57,4 +57,18 @@ public class MemberService {
 
         return mapToMemberResponse(member);
     }
+
+    public MemberResponse patch(Long id, MemberRequest memberRequest) {
+        Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
+
+        if (memberRequest.getName() != null)
+            member.setName(memberRequest.getName());
+        if (memberRequest.getEmail() != null)
+            member.setEmail(memberRequest.getEmail());
+        if (memberRequest.getAge() != null)
+            member.setAge(memberRequest.getAge());
+
+        memberRepository.save(member);
+        return mapToMemberResponse(member);
+    }
 }

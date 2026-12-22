@@ -43,24 +43,11 @@ public class MemberController {
         return memberService.update(id, memberRequest);
     }
 
-//    @PatchMapping("{id}")
-//    public Member patch(@PathVariable("id") Long id, @RequestBody Member patch) {
-//        Member member = memberRepository.findById(id).orElse(null);
-//        if (member != null) {
-//            if (patch.getName() != null) {
-//                member.setName(patch.getName());
-//            }
-//            if (patch.getEmail() != null) {
-//                member.setEmail(patch.getEmail());
-//            }
-//            if (patch.getAge() != null) {
-//                member.setAge(patch.getAge());
-//            }
-//            memberRepository.save(member);
-//        }
-//        return member;
-//    }
-//
+    @PatchMapping("{id}")
+    public MemberResponse patch(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
+        return memberService.patch(id, memberRequest);
+    }
+
 //    @DeleteMapping("/{id}")
 //    public void delete(@PathVariable("id") Long id) {
 //        memberRepository.deleteById(id);
