@@ -22,4 +22,9 @@ public class MemberController {
     public List<Member> getAll() {
         return memberRepository.findAll();
     }
+
+    @GetMapping("/{id}")
+    public Member get(@PathVariable("id") Long id) {
+        return memberRepository.findById(id).orElse(null);
+    }
 }
