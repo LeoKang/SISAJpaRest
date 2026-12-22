@@ -27,4 +27,10 @@ public class MemberController {
     public Member get(@PathVariable("id") Long id) {
         return memberRepository.findById(id).orElse(null);
     }
+
+    @PutMapping("{id}")
+    public Member put(@PathVariable("id") Long id, @RequestBody Member member) {
+        member.setId(id);
+        return memberRepository.save(member);
+    }
 }
