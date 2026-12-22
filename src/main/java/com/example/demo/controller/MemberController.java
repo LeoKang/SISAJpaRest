@@ -25,10 +25,11 @@ public class MemberController {
         return memberService.create(memberRequest);
     }
 
-//    @GetMapping
-//    public List<Member> getAll() {
+    @GetMapping
+    public List<MemberResponse> getAll() {
 //        return memberRepository.findAll();
-//    }
+        return memberService.findAll();
+    }
 //
 //    @GetMapping("/{id}")
 //    public Member get(@PathVariable("id") Long id) {

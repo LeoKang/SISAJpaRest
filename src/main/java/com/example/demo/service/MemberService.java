@@ -7,6 +7,8 @@ import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class MemberService {
@@ -30,5 +32,13 @@ public class MemberService {
         memberRepository.save(member);
 
         return mapToMemberResponse(member);
+    }
+
+    public List<MemberResponse> findAll() {
+        return memberRepository
+                .findAll()
+                .stream()
+                .map(this::mapToMemberResponse)
+                .toList();
     }
 }
