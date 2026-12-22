@@ -30,11 +30,12 @@ public class MemberController {
 //        return memberRepository.findAll();
         return memberService.findAll();
     }
-//
-//    @GetMapping("/{id}")
-//    public Member get(@PathVariable("id") Long id) {
+
+    @GetMapping("/{id}")
+    public MemberResponse get(@PathVariable("id") Long id) {
 //        return memberRepository.findById(id).orElse(null);
-//    }
+        return memberService.findById(id);
+    }
 //
 //    @PutMapping("{id}")
 //    public Member put(@PathVariable("id") Long id, @RequestBody Member member) {
