@@ -51,4 +51,9 @@ public class MemberController {
         }
         return member;
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        memberRepository.deleteById(id);
+    }
 }
