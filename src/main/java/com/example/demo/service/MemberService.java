@@ -7,6 +7,8 @@ import com.example.demo.model.Member;
 import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -70,5 +72,10 @@ public class MemberService {
 
         memberRepository.save(member);
         return mapToMemberResponse(member);
+    }
+
+    public void deleteById(Long id) {
+        Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
+        memberRepository.delete(member);
     }
 }

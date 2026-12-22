@@ -48,8 +48,9 @@ public class MemberController {
         return memberService.patch(id, memberRequest);
     }
 
-//    @DeleteMapping("/{id}")
-//    public void delete(@PathVariable("id") Long id) {
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable("id") Long id) {
 //        memberRepository.deleteById(id);
-//    }
+        memberService.deleteById(id);
+    }
 }
