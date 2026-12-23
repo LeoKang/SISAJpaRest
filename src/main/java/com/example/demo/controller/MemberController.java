@@ -20,14 +20,12 @@ import java.util.List;
 @RequestMapping("/api/members")
 @RequiredArgsConstructor
 public class MemberController {
-    //    private final MemberRepository memberRepository;
     private final MemberService memberService;
     private final ArticleService articleService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public MemberResponse post(@RequestBody MemberRequest memberRequest) {
-//        return memberRepository.save(member);
         return memberService.create(memberRequest);
     }
 
@@ -45,7 +43,6 @@ public class MemberController {
 
     @PutMapping("/{id}")
     public MemberResponse put(@PathVariable("id") Long id, @RequestBody MemberRequest memberRequest) {
-//        return memberRepository.save(member);
         return memberService.update(id, memberRequest);
     }
 
@@ -56,7 +53,6 @@ public class MemberController {
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable("id") Long id) {
-//        memberRepository.deleteById(id);
         memberService.deleteById(id);
     }
 
