@@ -32,4 +32,9 @@ public class ArticleController {
     public ArticleResponse put(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
         return articleService.update(id, articleRequest);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        articleService.delete(id);
+    }
 }
