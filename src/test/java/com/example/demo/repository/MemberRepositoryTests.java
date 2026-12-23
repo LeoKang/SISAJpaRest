@@ -52,4 +52,10 @@ public class MemberRepositoryTests {
         assertThat(memberRepository.findByNameLike("%영").size()).isEqualTo(1);
         assertThat(memberRepository.findByAgeGreaterThanEqual(26).size()).isEqualTo(2);
     }
+
+    @Test
+    public void testUserCase2() {
+        assertThat(memberRepository.findAllByOrderByNameAsc().size()).isEqualTo(4);
+        assertThat(memberRepository.findAllByOrderByNameAsc().get(0).getName()).isEqualTo("공미영");
+    }
 }
