@@ -10,6 +10,8 @@ import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ArticleService {
@@ -26,6 +28,21 @@ public class ArticleService {
         return mapToArticleResponse(article);
     }
 
+    public List<ArticleResponse> findAll() {
+        return articleRepository.findAll()
+                .stream()
+                .map(this::mapToArticleResponse)
+                .toList();
+    }
+
+    public List<ArticleResponse> findByMemberId(Long memberId) {
+        Member member = memberRepository.findById(memberId).orElseThrow(NotFoundException::new);
+        return articleRepository.findByMember(member)
+                .stream()
+                .map(this::mapToArticleResponse)
+                .toList();
+    }
+
     private ArticleResponse mapToArticleResponse(Article article) {
         return ArticleResponse.builder()
                 .id(article.getId())
@@ -35,7 +52,6 @@ public class ArticleService {
                 .updated(article.getUpdated())
                 .memberId(article.getMember().getId())
                 .name(article.getMember().getName())
-                .email(article.getMember().getEmail())
-                .build();
+                .email(article.getMember().getEmail()).build();
     }
 }
