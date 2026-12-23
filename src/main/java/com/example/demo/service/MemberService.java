@@ -7,6 +7,7 @@ import com.example.demo.model.Member;
 import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -28,6 +29,7 @@ public class MemberService {
         return mapToMemberResponse(member);
     }
 
+    @Transactional
     public List<MemberResponse> createBatch(List<MemberRequest> memberRequests) {
         return memberRequests.stream().map(this::create).toList();
     }
