@@ -17,15 +17,6 @@ import java.util.List;
 public class MemberService {
     private final MemberRepository memberRepository;
 
-    private MemberResponse mapToMemberResponse(Member member) {
-        return MemberResponse.builder()
-                .id(member.getId())
-                .name(member.getName())
-                .email(member.getEmail())
-                .age(member.getAge())
-                .build();
-    }
-
     public MemberResponse create(MemberRequest memberRequest) {
         Member member = Member.builder()
                 .name(memberRequest.getName())
@@ -77,5 +68,14 @@ public class MemberService {
     public void deleteById(Long id) {
         Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
         memberRepository.delete(member);
+    }
+
+    private MemberResponse mapToMemberResponse(Member member) {
+        return MemberResponse.builder()
+                .id(member.getId())
+                .name(member.getName())
+                .email(member.getEmail())
+                .age(member.getAge())
+                .build();
     }
 }
