@@ -3,10 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.dto.ArticleResponse;
 import com.example.demo.service.ArticleService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -23,5 +20,10 @@ public class ArticleController {
         } else {
             return articleService.findByMemberId(memberId);
         }
+    }
+
+    @GetMapping("/{id}")
+    public ArticleResponse get(@PathVariable("id") Long id) {
+        return articleService.findById(id);
     }
 }

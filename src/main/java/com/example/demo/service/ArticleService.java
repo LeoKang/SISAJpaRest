@@ -43,6 +43,11 @@ public class ArticleService {
                 .toList();
     }
 
+    public ArticleResponse findById(Long id) {
+        Article article = articleRepository.findById(id).orElseThrow(NotFoundException::new);
+        return mapToArticleResponse(article);
+    }
+
     private ArticleResponse mapToArticleResponse(Article article) {
         return ArticleResponse.builder()
                 .id(article.getId())
