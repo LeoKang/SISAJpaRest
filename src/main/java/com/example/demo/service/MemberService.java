@@ -28,6 +28,10 @@ public class MemberService {
         return mapToMemberResponse(member);
     }
 
+    public List<MemberResponse> createBatch(List<MemberRequest> memberRequests) {
+        return memberRequests.stream().map(this::create).toList();
+    }
+
     public List<MemberResponse> findAll() {
         return memberRepository
                 .findAll()
