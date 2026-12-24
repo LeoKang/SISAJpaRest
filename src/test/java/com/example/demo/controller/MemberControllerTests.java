@@ -72,5 +72,9 @@ public class MemberControllerTests {
 
         // (6) AssertJ를 사용해 검증
         assertThat(memberResponses.size()).isEqualTo(2L);
+        assertThat(memberResponses.get(0).getId()).isNotZero();
+        assertThat(memberResponses.get(0).getName()).isEqualTo("윤서준");
+        assertThat(memberResponses.get(1).getId()).isNotZero();
+        assertThat(memberResponses.get(1).getName()).isEqualTo("윤광철");
     }
 }
